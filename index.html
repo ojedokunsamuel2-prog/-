@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Beast Philanthropy | Payment Update Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Beast Philanthropy Payment Update Studio home">
+      <img class="brand-logo" src="beast-philanthropy-logo.jpg" alt="Beast Philanthropy logo"><span><b>Beast Philanthropy</b><small>Payment Update Studio</small></span>
+    </a>
+    <span class="mode-pill"><i></i> DEMO WORKSPACE</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">NOTIFICATION MANAGEMENT</p>
+        <h1>Create a payment update</h1>
+        <p class="muted">Prepare clearly branded email and SMS updates for customers across supported providers.</p>
+      </div>
+      <div class="intro-note"><span>ⓘ</span> This tool sends independent updates from your business. It is not a bank or payment-provider service.</div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel composer">
+        <div class="panel-heading"><div><p class="eyebrow">01 / DETAILS</p><h2>Notification details</h2></div><span class="step">COMPOSE</span></div>
+        <form id="notificationForm">
+          <label for="provider">Payment provider</label>
+          <select id="provider" required>
+            <option value="Bank of America" data-short="BA">Bank of America</option>
+            <option value="Chase" data-short="CH">Chase</option>
+            <option value="Wells Fargo" data-short="WF">Wells Fargo</option>
+            <option value="Citibank" data-short="C">Citibank</option>
+            <option value="PayPal" data-short="P">PayPal</option>
+            <option value="Wise" data-short="W">Wise</option>
+            <option value="Stripe" data-short="S">Stripe</option>
+            <option value="Cash App" data-short="CA">Cash App</option>
+            <option value="OPay" data-short="O">OPay</option>
+            <option value="Moniepoint" data-short="M">Moniepoint</option>
+            <option value="GTBank" data-short="GT">GTBank</option>
+            <option value="Access Bank" data-short="AB">Access Bank</option>
+            <option value="Zenith Bank" data-short="Z">Zenith Bank</option>
+            <option value="UBA" data-short="UBA">UBA</option>
+            <option value="FirstBank" data-short="FB">FirstBank</option>
+            <option value="Other provider" data-short="•">Other provider</option>
+          </select>
+          <div class="field-grid">
+            <div><label for="recipient">Recipient name</label><input id="recipient" placeholder="Customer name" required></div>
+            <div><label for="email">Email address</label><input id="email" type="email" placeholder="customer@example.com"></div>
+          </div>
+          <div class="field-grid">
+            <div><label for="phone">Phone number</label><input id="phone" type="tel" placeholder="+1 555 0100"></div>
+            <div><label for="currency">Currency</label><select id="currency"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option><option>CAD</option><option>GHS</option><option>KES</option><option>ZAR</option></select></div>
+          </div>
+          <div class="field-grid">
+            <div><label for="amount">Amount</label><input id="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+            <div><label for="reference">Reference (optional)</label><input id="reference" placeholder="e.g. INV-1042"></div>
+          </div>
+          <label for="status">Update status</label>
+          <select id="status"><option value="pending">Pending — awaiting confirmation</option><option value="failed">Failed — confirmed unsuccessful</option></select>
+          <p class="hint">A “verified/received” status is intentionally unavailable in this demo. In production, it must come from a trusted payment-provider integration or independently checked transaction record—not a manual form entry.</p>
+          <label for="note">Additional message (optional)</label>
+          <textarea id="note" rows="3" placeholder="Add a short customer service note…"></textarea>
+          <fieldset><legend>Notification channel</legend>
+            <label class="check"><input type="checkbox" id="sendEmail" checked> Email</label>
+            <label class="check"><input type="checkbox" id="sendSms" checked> SMS</label>
+          </fieldset>
+          <button class="primary" type="submit">Generate notification preview <span>→</span></button>
+          <p class="fineprint">Demo only: no email or SMS is sent and no payment is processed or verified.</p>
+        </form>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="panel-heading"><div><p class="eyebrow">02 / PREVIEW</p><h2>Customer notification</h2></div><span class="live-dot">LIVE PREVIEW</span></div>
+        <div class="email-window">
+          <div class="mail-top"><span class="mail-dot"></span><span class="mail-dot"></span><span class="mail-dot"></span><span class="mail-label">EMAIL PREVIEW</span></div>
+          <div class="email-content">
+            <div class="sender"><img class="sender-logo" src="beast-philanthropy-logo.jpg" alt="Beast Philanthropy logo"><div><b id="senderName">Beast Philanthropy</b><small>Independent customer notification</small></div></div>
+            <div class="provider-row"><div class="provider-logo" id="providerLogo">BA</div><div><small>PAYMENT PROVIDER IDENTIFIED</small><b id="emailProvider">Bank of America</b></div></div>
+            <p class="hello">Hello <b id="previewName">Customer</b>,</p>
+            <h3 id="emailHeadline">Your payment update is pending</h3>
+            <p class="email-copy" id="emailCopy">A payment update associated with the selected provider is awaiting confirmation.</p>
+            <div class="amount-card"><small>AMOUNT REFERENCED</small><strong id="previewAmount">—</strong><small id="previewReference">No reference supplied</small></div>
+            <p class="email-note" id="previewNote">We’ll share another update when more information is available.</p>
+            <div class="disclaimer">This message was independently prepared by Beast Philanthropy. The provider name and icon identify the payment provider selected by the sender. This is not an official message from that provider. Check your account directly before acting.</div>
+            <div class="email-footer">Sent by Beast Philanthropy · Customer support notification</div>
+          </div>
+        </div>
+        <div class="sms-card"><div class="sms-head"><span>SMS PREVIEW</span><span class="phone-icon">▯</span></div><div class="sms-bubble" id="smsPreview">Beast Philanthropy: A payment update associated with Bank of America is pending confirmation. Check your account directly. This is not a bank-issued message.</div><small class="sms-hint">SMS is text-only; provider name is shown instead of a logo.</small></div>
+        <div class="history"><div><h3>Preview activity</h3><p class="muted">Generated in this browser session only.</p></div><span id="historyCount">0 items</span><ul id="historyList"><li class="empty">No previews generated yet.</li></ul></div>
+      </section>
+    </div>
+    <footer>© <span id="year"></span> Beast Philanthropy · Demo workspace; connect an authorized, secure delivery backend before launch.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
